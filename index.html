@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rohit Yadav | Data and Machine Learning</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--card:#fff;--ink:#202124;--mute:#5f6368;--line:#dadce0;--code:#f7f7f7;--a:#e8710a;--b:#1a73e8;--c:#2e7d32;--kw:#af00db;--str:#a31515;color-scheme:light}
+:root[data-theme=dark]{--bg:#1e1e1e;--card:#252526;--ink:#e3e3e3;--mute:#a8abb0;--line:#414141;--code:#2d2d2d;--a:#ffa657;--b:#8ab4f8;--c:#81c995;--kw:#d7a6ff;--str:#ce9178;color-scheme:dark}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth;scroll-padding-top:100px}
+body{background:var(--bg);color:var(--ink);font:16px/1.65 Roboto,system-ui,sans-serif;overflow-x:hidden}
+a{color:var(--b)}button{font:inherit;cursor:pointer;color:inherit;background:none;border:1px solid var(--line);border-radius:4px;padding:5px 12px}
+[aria-pressed=true]{border-color:var(--a);box-shadow:inset 0 -3px var(--a)}
+#bar{position:fixed;top:0;left:0;height:3px;width:100%;transform-origin:left;transform:scaleX(0);background:var(--a);z-index:9}
+nav{position:sticky;top:0;z-index:5;display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:10px 20px;background:var(--bg);border-bottom:1px solid var(--line)}
+nav b{width:100%;font-weight:500;font-size:1.1rem}nav b::before{content:"";display:inline-block;width:18px;height:18px;border:4px solid var(--a);border-radius:50%;margin-right:10px;vertical-align:-3px}
+nav a{text-decoration:none;color:var(--mute);font-size:.92rem;border-bottom:2px solid transparent}nav a.on{color:var(--ink);border-color:var(--a)}nav button{margin-left:auto;font-size:.85rem}
+.wrap{max-width:1080px;margin:auto;padding:36px 20px}
+.code{display:flex;gap:10px;align-items:center;margin-bottom:18px}
+.run{width:34px;height:34px;flex:none;border-radius:50%;font-size:.75rem}.run:hover{background:var(--ink);color:var(--bg)}
+pre{flex:1;min-width:0;overflow-x:auto;background:var(--code);border:1px solid var(--line);border-left:3px solid var(--b);border-radius:4px;padding:10px 14px;font:13.5px/1.6 'Roboto Mono',monospace}
+pre i{font-style:normal;color:var(--kw)}pre s{text-decoration:none;color:var(--str)}pre em{font-style:normal;color:var(--c)}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:16px 36px;align-items:center;min-height:75vh}.hero>.code{grid-column:1/-1;margin:0}
+h1{font-size:clamp(2.4rem,5.5vw,3.8rem);line-height:1.15;font-weight:500}
+h2{font-size:1.8rem;font-weight:500;border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:22px}
+h3{font-weight:500;font-size:1.25rem;margin-bottom:6px}
+.lead{font-size:1.1rem;color:var(--mute);margin:16px 0 24px;max-width:500px}
+.btn{display:inline-block;padding:9px 18px;border-radius:4px;border:1px solid var(--line);text-decoration:none;margin:0 8px 8px 0;transition:transform .2s}.btn:hover{transform:translateY(-3px)}.btn.main{background:var(--b);border-color:var(--b);color:var(--bg)}
+.plot,.card{min-width:0;border:1px solid var(--line);border-radius:6px;background:var(--card)}.plot{padding:14px}canvas{width:100%;height:340px;display:block}
+.row{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;text-align:center}.big{font:500 2.6rem 'Roboto Mono',monospace;color:var(--b)}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{padding:22px;position:relative;overflow:hidden}.card::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(300px at var(--x,-400px) var(--y,-400px),color-mix(in srgb,var(--b) 10%,transparent),transparent)}.card:hover{border-color:var(--b)}.card p{color:var(--mute)}
+.project{display:grid;grid-template-columns:1fr 1fr;gap:26px;margin-bottom:18px}
+.steps{list-style:none;align-self:center;font:14px 'Roboto Mono',monospace;background:var(--code);border-radius:4px;padding:10px}
+.steps li{border-left:3px solid var(--line);padding:6px 0 6px 14px;transition:.3s}.steps li.lit{border-color:var(--c);color:var(--c);transform:translateX(8px)}
+.chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:14px}.chips span{font:13px 'Roboto Mono',monospace;background:var(--code);border:1px solid var(--line);border-radius:3px;padding:2px 9px;transition:.2s}.chips span:hover{border-color:var(--a);transform:rotate(-3deg)}
+.time{border-left:2px solid var(--line);padding-left:22px}.time div{margin-bottom:22px}.time small{color:var(--a);font-weight:500}
+.marq{overflow:hidden;border-block:1px solid var(--line);background:var(--code);padding:10px 0;white-space:nowrap;font-family:'Roboto Mono',monospace}.marq p{display:inline-block;color:var(--mute);animation:slide 28s linear infinite}@keyframes slide{to{transform:translateX(-50%)}}
+footer{text-align:center;padding:30px;color:var(--mute)}
+.reveal{opacity:0;transform:translateY(40px);transition:.7s}.reveal.in{opacity:1;transform:none}
+.role{font:500 1rem 'Roboto Mono',monospace;color:var(--a);margin-top:8px}
+.group{margin-bottom:18px}.time h4{font-weight:500;font-size:1.05rem}.time div:last-child{margin-bottom:0}
+.contact{text-align:center;padding:40px 22px}.contact h2{border:0;margin:8px 0 0;padding:0;font-size:2.2rem}.contact .lead{margin:12px auto 26px;max-width:560px}
+.status{display:inline-block;font:13px 'Roboto Mono',monospace;border:1px solid var(--c);border-radius:20px;padding:2px 14px}.card .status{color:var(--c)}
+.links{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.links>*{display:block;text-align:left;padding:14px 16px;border:1px solid var(--line);border-radius:6px;color:var(--ink);text-decoration:none;overflow-wrap:anywhere;transition:.2s}
+.links>*:hover,.links [aria-expanded=true]{border-color:var(--a);transform:translateY(-3px)}.links small{display:block;color:var(--mute);font-size:.8rem}
+#mailmenu{position:relative;margin-top:18px}#mailmenu .btn{margin-bottom:8px}
+.kit{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}.kit code{display:block;font:12.5px 'Roboto Mono',monospace;color:var(--mute);border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:12px}.soft{margin-top:18px;color:var(--mute)}.soft b{font-weight:500;color:var(--ink)}
+@media(max-width:800px){.kit{grid-template-columns:minmax(0,1fr)}.links{grid-template-columns:minmax(0,1fr)}.hero,.two,.project{grid-template-columns:minmax(0,1fr)}nav a{display:none}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div id="bar"></div>
+<nav><b>Rohit_Yadav.ipynb</b><a href="#about">About</a><a href="#work">Projects</a><a href="#skills">Skills</a><a href="#education">Education</a><a href="#certification">Certification</a><a href="#contact">Contact</a><button id="mode">Light / dark</button></nav>
+
+<header class="wrap hero"><div class="code"><button class="run" aria-label="Run cell 1">▶</button><pre>[1] <i>import</i> pandas <i>as</i> pd
+    me = pd.read_csv(<s>"rohit_yadav.csv"</s>)</pre></div>
+  <div>
+    <h1>Rohit Yadav</h1>
+    <p class="role">AI/ML Engineer · Data Scientist · Data Analyst</p>
+    <p class="lead">Computer Engineering undergraduate based in Surat, with hands-on project experience in Python, SQL and machine learning. I turn raw data into reliable models and clear, actionable insights, from preprocessing and exploration to evaluation and reporting.</p>
+    <a class="btn main" href="#work">Explore my projects</a><a class="btn" href="Rohit_Yadav_Resume.pdf" download>Download resume</a>
+  </div>
+  <div class="plot">
+    <canvas id="plot" role="img" aria-label="Animated dots rearranging into different charts"></canvas>
+    <div class="row"><button data-s="raw" aria-pressed="true">Raw data</button><button data-s="clean" aria-pressed="false">Clean it</button><button data-s="bars" aria-pressed="false">Chart it</button><button data-s="trend" aria-pressed="false">Find the trend</button></div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><p id="marq">Python · SQL · Pandas · NumPy · Scikit-learn · Matplotlib · Seaborn · Power BI · Excel · MySQL · Git · </p></div>
+
+<section class="wrap reveal" id="about"><div class="code"><button class="run" aria-label="Run cell 2">▶</button><pre>[2] me.describe()</pre></div>
+  <h2>A bit about me</h2>
+  <div class="two">
+    <p class="lead">I like the moment a confusing spreadsheet starts to make sense. My projects take data from cleaning and exploration through to models and reports that people can use.</p>
+    <div class="stats">
+      <div><div class="big" data-to="3">3</div>projects</div>
+      <div><div class="big" data-to="3">3</div>certifications</div>
+      <div><div class="big" data-to="7.63" data-d="2">7.63</div>CGPA</div>
+    </div>
+  </div>
+</section>
+
+<section class="wrap" id="work"><div class="code"><button class="run" aria-label="Run cell 3">▶</button><pre>[3] me.projects.head(<em>3</em>)</pre></div>
+  <h2>Things I’ve built</h2>
+  <article class="card project reveal">
+    <div><h3>DataForge AI</h3><p>A platform that automates data work: preprocessing, exploration, model comparison, a Data Assistant that understands the dataset, and HTML reports.</p><div class="chips"><span>Data automation</span><span>Model comparison</span><span>Reports</span></div></div>
+    <ul class="steps"><li>Load a dataset</li><li>Clean and explore it</li><li>Train and compare models</li><li>Export an HTML report</li></ul>
+  </article>
+  <article class="card project reveal">
+    <div><h3>Customer Churn Prediction</h3><p>Spots customers who are likely to leave, using demographic, service and behaviour data.</p><div class="chips"><span>Feature engineering</span><span>F1-score</span><span>ROC-AUC</span></div></div>
+    <ul class="steps"><li>Clean customer records</li><li>Encode and scale features</li><li>Train the models</li><li>Check precision and recall</li></ul>
+  </article>
+  <article class="card project reveal">
+    <div><h3>Blinkit ROAS Predictor</h3><p>Estimates the return on advertising spend from campaign data, to show how spend relates to revenue.</p><div class="chips"><span>Ad analytics</span><span>EDA</span><span>Revenue</span></div></div>
+    <ul class="steps"><li>Prepare campaign data</li><li>Explore spend patterns</li><li>Build features</li><li>Compare model results</li></ul>
+  </article>
+  <a class="btn" href="https://github.com/Rohit7242?tab=repositories">See my code on GitHub</a>
+</section>
+
+<section class="wrap" id="skills"><div class="code"><button class="run" aria-label="Run cell 4">▶</button><pre>[4] <i>from</i> me <i>import</i> toolkit</pre></div>
+  <h2>My toolkit</h2>
+  <div class="kit">
+    <div class="card reveal"><code>toolkit["ml"]</code><h3>Machine learning</h3><div class="chips"><span>Regression</span><span>Classification</span><span>Clustering</span><span>Feature engineering</span><span>Model training</span><span>Model evaluation</span></div></div>
+    <div class="card reveal"><code>toolkit["analysis"]</code><h3>Data analysis</h3><div class="chips"><span>Data cleaning</span><span>Preprocessing</span><span>EDA</span><span>Statistical analysis</span><span>Data interpretation</span></div></div>
+    <div class="card reveal"><code>toolkit["libraries"]</code><h3>Python libraries</h3><div class="chips"><span>Pandas</span><span>NumPy</span><span>Matplotlib</span><span>Seaborn</span><span>Scikit-learn</span></div></div>
+    <div class="card reveal"><code>toolkit["visuals"]</code><h3>Visualization</h3><div class="chips"><span>Power BI</span><span>Microsoft Excel</span></div></div>
+    <div class="card reveal"><code>toolkit["languages"]</code><h3>Languages and database</h3><div class="chips"><span>Python</span><span>SQL</span><span>MySQL</span></div></div>
+    <div class="card reveal"><code>toolkit["tools"]</code><h3>Tools</h3><div class="chips"><span>Jupyter Notebook</span><span>Google Colab</span><span>VS Code</span><span>Git</span><span>GitHub</span></div></div>
+  </div>
+  <p class="soft"><b>Soft skills:</b> Problem solving · Communication · Adaptability · Teamwork</p>
+</section>
+
+<section class="wrap reveal" id="education"><div class="code"><button class="run" aria-label="Run cell 5">▶</button><pre>[5] me.education.sort_values(<s>"year"</s>, ascending=<i>False</i>)</pre></div>
+  <h2>Education</h2>
+  <div class="card">
+      <div class="time">
+        <div><small>Expected 2027</small><h4>B.E. Computer Engineering</h4>C.K. Pithawala College, GTU. CGPA 7.63 up to 6th semester.</div>
+        <div><small>2023</small><h4>Higher Secondary</h4>Sardar Patel Vidyalaya, 66.46%</div>
+        <div><small>2021</small><h4>Secondary School</h4>Jeeven Vikas High School, 72.5%</div>
+      </div>
+  </div>
+</section>
+
+<section class="wrap reveal" id="certification"><div class="code"><button class="run" aria-label="Run cell 6">▶</button><pre>[6] me.certifications</pre></div>
+  <h2>Certification</h2>
+  <div class="card">
+      <div class="time">
+        <div><small>NPTEL</small><h4>Python for Data Science</h4>Programming and data handling with Python.</div>
+        <div><small>SAP Code Unnati</small><h4>Advanced Program in AI &amp; ML</h4>Artificial intelligence and machine learning training.</div>
+        <div><small>NPTEL</small><h4>Data Mining</h4>Techniques for finding patterns in data.</div>
+      </div>
+  </div>
+</section>
+
+<section class="wrap end reveal" id="contact"><div class="code"><button class="run" aria-label="Run cell 7">▶</button><pre>[7] me.connect()  <em># say hello</em></pre></div>
+  <div class="card contact">
+    <p class="status">Open to internships</p>
+    <h2>Let’s work together</h2>
+    <p class="lead">I’m looking for internship opportunities in data and machine learning. Have a role, a project or a question? I’d be glad to hear from you.</p>
+    <div class="links">
+      <button id="mail" aria-expanded="false" aria-controls="mailmenu"><small>Email</small>yadavrohit23729@gmail.com</button>
+      <a href="https://linkedin.com/in/rohit-yadav-300b61331" target="_blank" rel="noopener"><small>LinkedIn</small>rohit-yadav-300b61331</a>
+      <a href="https://github.com/Rohit7242" target="_blank" rel="noopener"><small>GitHub</small>Rohit7242</a>
+    </div>
+    <div id="mailmenu" hidden>
+      <a class="btn main" target="_blank" rel="noopener" href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=yadavrohit23729@gmail.com&amp;su=Hello%20Rohit">Open in Gmail</a>
+      <a class="btn" target="_blank" rel="noopener" href="https://outlook.live.com/mail/0/deeplink/compose?to=yadavrohit23729@gmail.com&amp;subject=Hello%20Rohit">Open in Outlook</a>
+      <a class="btn" href="mailto:yadavrohit23729@gmail.com?subject=Hello%20Rohit">Mail app</a>
+      <button class="btn" id="copy">Copy address</button>
+    </div>
+  </div>
+</section>
+<footer>Rohit Yadav, Surat, Gujarat</footer>
+
+<script>
+const $=s=>document.querySelectorAll(s),root=document.documentElement,still=matchMedia('(prefers-reduced-motion: reduce)').matches;
+document.getElementById('mode').onclick=()=>root.dataset.theme=root.dataset.theme==='light'?'dark':'light';
+marq.textContent=marq.textContent.repeat(4);
+addEventListener('scroll',()=>bar.style.transform=`scaleX(${scrollY/(root.scrollHeight-innerHeight)})`,{passive:true});
+
+/* dots that rearrange: illustration only */
+const cv=document.getElementById('plot'),g=cv.getContext('2d');
+const P=Array.from({length:140},()=>({x:Math.random(),y:Math.random(),rx:Math.random(),ry:Math.random(),n:Math.random()-.5}));
+let shape='raw';
+function target(p,i){
+  if(shape==='clean')return[(i%14)/13,Math.floor(i/14)/9];
+  if(shape==='bars'){const c=i%7,k=Math.floor(i/7);return[c/6,1-(k%[8,12,10,15,13,18,20][c])/20]}
+  if(shape==='trend'){const x=i/139;return[x,.9-.8*x+p.n*.22]}
+  return[p.rx,p.ry];
+}
+function draw(){
+  const d=devicePixelRatio||1,w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==w*d){cv.width=w*d;cv.height=h*d}
+  g.setTransform(d,0,0,d,0,0);g.clearRect(0,0,w,h);
+  const css=getComputedStyle(root),col=['--a','--b','--c'].map(v=>css.getPropertyValue(v));
+  P.forEach((p,i)=>{
+    const[tx,ty]=target(p,i),e=still?1:.08;
+    p.x+=(tx-p.x)*e;p.y+=(ty-p.y)*e;
+    g.fillStyle=col[i%3];g.beginPath();g.arc(12+p.x*(w-24),12+p.y*(h-24),4.5,0,7);g.fill();
+  });
+  if(shape==='trend'){g.strokeStyle=col[0];g.lineWidth=3;g.beginPath();g.moveTo(12,12+.9*(h-24));g.lineTo(w-12,12+.1*(h-24));g.stroke()}
+  requestAnimationFrame(draw);
+}
+draw();
+const tabs=[...$('[data-s]')];
+function pick(b){shape=b.dataset.s;tabs.forEach(x=>x.setAttribute('aria-pressed',x===b))}
+let auto,resume;
+function play(){if(!still)auto=setInterval(()=>pick(tabs[(tabs.findIndex(b=>b.dataset.s===shape)+1)%4]),3500)}
+tabs.forEach(b=>b.onclick=()=>{clearInterval(auto);clearTimeout(resume);pick(b);resume=setTimeout(play,5000)});
+play();
+
+/* email options and copy */
+mail.onclick=()=>{mailmenu.hidden=!mailmenu.hidden;mail.setAttribute('aria-expanded',!mailmenu.hidden)};
+copy.onclick=()=>navigator.clipboard.writeText('yadavrohit23729@gmail.com').then(()=>copy.textContent='Copied',()=>copy.textContent='Select the address above to copy');
+
+/* scroll reveal, count up, nav highlight */
+const io=new IntersectionObserver(es=>es.forEach(e=>{
+  if(!e.isIntersecting)return;
+  e.target.classList.add('in');io.unobserve(e.target);
+  if(!still)e.target.querySelectorAll('[data-to]').forEach(el=>{
+    let t0;requestAnimationFrame(function step(t){t0??=t;const k=Math.min(1,(t-t0)/1200);el.textContent=(el.dataset.to*k).toFixed(el.dataset.d||0);if(k<1)requestAnimationFrame(step)});
+  });
+}),{threshold:.1});
+$('.reveal').forEach(el=>io.observe(el));
+const nav=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$('nav a').forEach(a=>a.classList.toggle('on',a.hash==='#'+e.target.id))}),{rootMargin:'-40% 0px -55% 0px'});
+$('section').forEach(s=>nav.observe(s));
+
+/* card spotlight and pipeline steps */
+$('.card').forEach(c=>c.onpointermove=e=>{const r=c.getBoundingClientRect();c.style.setProperty('--x',e.clientX-r.left+'px');c.style.setProperty('--y',e.clientY-r.top+'px')});
+let n=0;if(!still)setInterval(()=>{$('.steps').forEach(u=>[...u.children].forEach((li,i)=>li.classList.toggle('lit',i===n%4)));n++},1100);
+
+$('.run').forEach(b=>b.onclick=()=>{const s=b.closest('section,header');s.animate([{opacity:.3,transform:'translateY(14px)'},{opacity:1,transform:'none'}],still?0:600)});
+</script>
+</body>
+</html>
